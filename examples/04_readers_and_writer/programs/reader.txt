@@ -1,0 +1,5 @@
+OPEN /work/zajednicki.txt read as f
+READ f
+THINK 3
+READ f
+CLOSE f

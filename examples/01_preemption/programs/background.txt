@@ -1,0 +1,6 @@
+THINK 3
+OPEN /work/pozadina.txt append as p
+APPEND p "pozadina korak 1\n"
+THINK 3
+APPEND p "pozadina korak 2\n"
+CLOSE p

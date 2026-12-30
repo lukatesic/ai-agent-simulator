@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "max_running_agents": 1,
+    "operation_duration": 1,
+    "log_scheduling": true
+  },
+  "vfs": {
+    "mounts": [
+      { "source": "mount/work", "target": "/work", "mode": "rw" }
+    ]
+  },
+  "agents": [
+    { "name": "POZADINA", "arrival": 0, "priority": 5, "program": "programs/background.txt" },
+    { "name": "HITAN",    "arrival": 2, "priority": 1, "program": "programs/urgent.txt" }
+  ]
+}

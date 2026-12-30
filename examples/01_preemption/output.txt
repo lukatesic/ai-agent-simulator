@@ -1,0 +1,31 @@
+=== Dnevnik dogadjaja ===
+[0] Agent POZADINA stigao, prioritet= 5
+[0] slot_1 <- POZADINA
+[2] Agent HITAN stigao, prioritet= 1
+[3] POZADINA THINK 3
+[3] POZADINA preuzet sa slot_1 (prioritet 5), prednost dobija HITAN (prioritet 1)
+[3] slot_1 <- HITAN
+[4] HITAN OPEN /work/hitno.txt write as h -> zaključano
+[5] HITAN WRITE h "hitan zadatak obavljen"
+[6] HITAN CLOSE h
+[6] slot_1 <- POZADINA (nastavak)
+[7] POZADINA OPEN /work/pozadina.txt append as p -> zaključano
+[8] POZADINA APPEND p "pozadina korak 1\n"
+[11] POZADINA THINK 3
+[12] POZADINA APPEND p "pozadina korak 2\n"
+[13] POZADINA CLOSE p
+=== Gantova karta ===
+slot_1: [0,3] POZADINA | [3,6] HITAN | [6,13] POZADINA
+=== Zavrsno stanje agenata ===
+Agent    Status  Dolazak Pocetak Kraj Cekanje Blokiran Preuzimanja
+POZADINA završen 0       0       13   3       0        1          
+HITAN    završen 2       3       6    1       0        0          
+=== Odbijena zakljucavanja ===
+(nema odbijenih zakljucavanja)
+=== Zavrsno stanje VFS-a ===
+/work/hitno.txt: "hitan zadatak obavljen"
+/work/pozadina.txt: "log:pozadina korak 1\npozadina korak 2\n"
+=== Statistika ===
+Broj sprijecenih zastoja: 0
+Prosjecno vrijeme cekanja: 2,00
+Prosjecno vrijeme blokiranja: 0,00

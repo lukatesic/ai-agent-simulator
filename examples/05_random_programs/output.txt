@@ -1,0 +1,40 @@
+=== Dnevnik dogadjaja ===
+[0] Agent R1 stigao, prioritet= 1
+[0] Agent R2 stigao, prioritet= 2
+[0] slot_1 <- R1
+[0] slot_2 <- R2
+[1] R1 OPEN /shared/ref.txt read as h0 -> zaključano
+[1] R2 OPEN /work/a.txt write as h0 -> zaključano
+[2] R1 READ h0 -> "referentni tekst"
+[2] R2 OPEN /work/b.txt read as h1 -> zaključano
+[3] R1 READ h0 -> "referentni tekst"
+[3] R2 READ h1 -> "B"
+[4] R1 CLOSE h0
+[5] R1 OPEN /work/b.txt write as h1 -> blokiran, čeka R2
+[6] R2 THINK 3
+[7] R2 READ h1 -> "B"
+[8] R2 WRITE h0 "data-2"
+[9] R2 CLOSE h0
+[10] R2 CLOSE h1
+[10] R1 OPEN /work/b.txt write as h1 -> zaključano
+[11] R1 WRITE h1 "data-2"
+[12] R1 WRITE h1 "data-3"
+[13] R1 WRITE h1 "data-4"
+[14] R1 CLOSE h1
+=== Gantova karta ===
+slot_1: [0,5] R1 | [5,10] idle | [10,14] R1
+slot_2: [0,10] R2 | [10,14] idle
+=== Zavrsno stanje agenata ===
+Agent Status  Dolazak Pocetak Kraj Cekanje Blokiran Preuzimanja
+R1    završen 0       0       14   0       5        0          
+R2    završen 0       0       10   0       0        0          
+=== Odbijena zakljucavanja ===
+(nema odbijenih zakljucavanja)
+=== Zavrsno stanje VFS-a ===
+/shared/ref.txt: "referentni tekst"
+/work/a.txt: "data-2"
+/work/b.txt: "data-4"
+=== Statistika ===
+Broj sprijecenih zastoja: 0
+Prosjecno vrijeme cekanja: 0,00
+Prosjecno vrijeme blokiranja: 2,50

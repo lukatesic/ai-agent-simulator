@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "max_running_agents": 2,
+    "operation_duration": 1
+  },
+  "vfs": {
+    "mounts": [
+      { "source": "mount/work", "target": "/work", "mode": "rw" }
+    ]
+  },
+  "agents": [
+    { "name": "A1", "arrival": 0, "priority": 1, "program": "programs/a1.txt" },
+    { "name": "A2", "arrival": 0, "priority": 2, "program": "programs/a2.txt" }
+  ]
+}

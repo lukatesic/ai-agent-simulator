@@ -1,0 +1,4 @@
+OPEN /work/b.txt write as b
+OPEN /work/a.txt write as a
+APPEND b "A2\n"
+CLOSE b

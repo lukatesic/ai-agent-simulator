@@ -1,0 +1,31 @@
+=== Dnevnik dogadjaja ===
+[0] Agent A1 stigao, prioritet= 1
+[0] Agent A2 stigao, prioritet= 2
+[0] slot_1 <- A1
+[0] slot_2 <- A2
+[1] A1 OPEN /work/a.txt write as a -> zaključano
+[1] A2 OPEN /work/b.txt write as b -> zaključano
+[2] A1 OPEN /work/b.txt write as b -> blokiran, čeka A2
+[2] A2 OPEN /work/a.txt write as a -> odbijeno, nastao bi ciklus A1 -> A2 -> A1
+[3] A2 APPEND b "A2\n"
+[4] A2 CLOSE b
+[4] A1 OPEN /work/b.txt write as b -> zaključano
+[5] A1 APPEND b "A1\n"
+[6] A1 CLOSE a
+[6] A1 CLOSE b
+=== Gantova karta ===
+slot_1: [0,2] A1 | [2,4] idle | [4,6] A1
+slot_2: [0,4] A2 | [4,6] idle
+=== Zavrsno stanje agenata ===
+Agent Status  Dolazak Pocetak Kraj Cekanje Blokiran Preuzimanja
+A1    završen 0       0       6    0       2        0          
+A2    završen 0       0       4    0       0        0          
+=== Odbijena zakljucavanja ===
+[2] A2 nije dobio zakljucavanje nad /work/a.txt zbog ciklusa A1 -> A2 -> A1
+=== Zavrsno stanje VFS-a ===
+/work/a.txt: ""
+/work/b.txt: "A2\nA1\n"
+=== Statistika ===
+Broj sprijecenih zastoja: 1
+Prosjecno vrijeme cekanja: 0,00
+Prosjecno vrijeme blokiranja: 1,00

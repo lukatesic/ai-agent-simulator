@@ -1,0 +1,4 @@
+THINK 1
+OPEN /work/zajednicki.txt append as w
+APPEND w "upis pisca\n"
+CLOSE w

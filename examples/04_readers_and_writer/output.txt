@@ -1,0 +1,49 @@
+=== Dnevnik dogadjaja ===
+[0] Agent CITALAC1 stigao, prioritet= 1
+[0] Agent CITALAC2 stigao, prioritet= 2
+[0] Agent PISAC stigao, prioritet= 3
+[0] Agent PREKRSILAC stigao, prioritet= 4
+[0] slot_1 <- CITALAC1
+[0] slot_2 <- CITALAC2
+[0] slot_3 <- PISAC
+[0] slot_4 <- PREKRSILAC
+[1] CITALAC1 OPEN /work/zajednicki.txt read as f -> zaključano
+[1] CITALAC2 OPEN /work/zajednicki.txt read as f -> zaključano
+[1] PISAC THINK 1
+[1] PREKRSILAC OPEN /shared/reference.txt read as r -> zaključano
+[2] CITALAC1 READ f -> "pocetni sadrzaj"
+[2] CITALAC2 READ f -> "pocetni sadrzaj"
+[2] PISAC OPEN /work/zajednicki.txt append as w -> blokiran, čeka CITALAC1, CITALAC2
+[2] PREKRSILAC READ r -> "referentni podaci (samo za citanje)"
+[3] PREKRSILAC CLOSE r
+[4] PREKRSILAC OPEN /shared/reference.txt write as w -> greška, datoteka je samo za čitanje (ro mount)
+[5] CITALAC1 THINK 3
+[5] CITALAC2 THINK 3
+[5] PREKRSILAC OPEN /shared/nova.txt write as n -> greška, datoteka ne postoji u okviru read-only (ro) mounta
+[6] CITALAC1 READ f -> "pocetni sadrzaj"
+[6] CITALAC2 READ f -> "pocetni sadrzaj"
+[7] CITALAC1 CLOSE f
+[7] CITALAC2 CLOSE f
+[7] PISAC OPEN /work/zajednicki.txt append as w -> zaključano
+[8] PISAC APPEND w "upis pisca\n"
+[9] PISAC CLOSE w
+=== Gantova karta ===
+slot_1: [0,7] CITALAC1 | [7,9] PISAC
+slot_2: [0,7] CITALAC2 | [7,9] idle
+slot_3: [0,2] PISAC | [2,9] idle
+slot_4: [0,5] PREKRSILAC | [5,9] idle
+=== Zavrsno stanje agenata ===
+Agent      Status  Dolazak Pocetak Kraj Cekanje Blokiran Preuzimanja
+CITALAC1   završen 0       0       7    0       0        0          
+CITALAC2   završen 0       0       7    0       0        0          
+PISAC      završen 0       0       9    0       5        0          
+PREKRSILAC završen 0       0       5    0       0        0          
+=== Odbijena zakljucavanja ===
+(nema odbijenih zakljucavanja)
+=== Zavrsno stanje VFS-a ===
+/shared/reference.txt: "referentni podaci (samo za citanje)"
+/work/zajednicki.txt: "pocetni sadrzajupis pisca\n"
+=== Statistika ===
+Broj sprijecenih zastoja: 0
+Prosjecno vrijeme cekanja: 0,00
+Prosjecno vrijeme blokiranja: 1,25

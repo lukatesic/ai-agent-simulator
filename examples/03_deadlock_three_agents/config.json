@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "max_running_agents": 3,
+    "operation_duration": 1,
+    "max_lock_retries": 2
+  },
+  "vfs": {
+    "mounts": [
+      { "source": "mount/work", "target": "/work", "mode": "rw" }
+    ]
+  },
+  "agents": [
+    { "name": "C1", "arrival": 0, "priority": 1, "program": "programs/c1.txt" },
+    { "name": "C2", "arrival": 0, "priority": 2, "program": "programs/c2.txt" },
+    { "name": "C3", "arrival": 0, "priority": 3, "program": "programs/c3.txt" }
+  ]
+}

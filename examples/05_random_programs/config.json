@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "max_running_agents": 2,
+    "operation_duration": 1,
+    "random_seed": 7
+  },
+  "vfs": {
+    "mounts": [
+      { "source": "mount/shared", "target": "/shared", "mode": "ro" },
+      { "source": "mount/work",   "target": "/work",   "mode": "rw" }
+    ]
+  },
+  "agents": [
+    { "name": "R1", "arrival": 0, "priority": 1,
+      "program": { "random": { "operations": 8 } } },
+    { "name": "R2", "arrival": 0, "priority": 2,
+      "program": { "random": { "operations": 6, "seed": 99 } } }
+  ]
+}

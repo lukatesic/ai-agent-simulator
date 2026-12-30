@@ -1,0 +1,47 @@
+=== Dnevnik dogadjaja ===
+[0] Agent C1 stigao, prioritet= 1
+[0] Agent C2 stigao, prioritet= 2
+[0] Agent C3 stigao, prioritet= 3
+[0] slot_1 <- C1
+[0] slot_2 <- C2
+[0] slot_3 <- C3
+[1] C1 OPEN /work/x.txt write as fx -> zaključano
+[1] C2 OPEN /work/y.txt write as fy -> zaključano
+[1] C3 OPEN /work/z.txt write as fz -> zaključano
+[2] C1 OPEN /work/y.txt write as fy -> blokiran, čeka C2
+[2] C2 OPEN /work/z.txt write as fz -> blokiran, čeka C3
+[2] C3 OPEN /work/x.txt write as fx -> odbijeno, nastao bi ciklus C1 -> C2 -> C3 -> C1
+[2] C3 će ponovo pokušati da zaključa /work/x.txt (ponovni pokušaj 1 od 2)
+[3] C3 OPEN /work/x.txt write as fx -> odbijeno, nastao bi ciklus C1 -> C2 -> C3 -> C1
+[3] C3 će ponovo pokušati da zaključa /work/x.txt (ponovni pokušaj 2 od 2)
+[4] C3 OPEN /work/x.txt write as fx -> odbijeno, nastao bi ciklus C1 -> C2 -> C3 -> C1
+[4] C3 odustaje od zaključavanja /work/x.txt nakon 2 ponovnih pokušaja
+[5] C3 CLOSE fz
+[5] C2 OPEN /work/z.txt write as fz -> zaključano
+[6] C2 CLOSE fy
+[6] C1 OPEN /work/y.txt write as fy -> zaključano
+[6] C3 CLOSE fx -> greška, nepoznat handle
+[7] C1 CLOSE fx
+[7] C2 CLOSE fz
+[8] C1 CLOSE fy
+=== Gantova karta ===
+slot_1: [0,2] C1 | [2,5] idle | [5,7] C2 | [7,8] idle
+slot_2: [0,2] C2 | [2,6] idle | [6,8] C1
+slot_3: [0,6] C3 | [6,8] idle
+=== Zavrsno stanje agenata ===
+Agent Status  Dolazak Pocetak Kraj Cekanje Blokiran Preuzimanja
+C1    završen 0       0       8    0       4        0          
+C2    završen 0       0       7    0       3        0          
+C3    završen 0       0       6    0       0        0          
+=== Odbijena zakljucavanja ===
+[2] C3 nije dobio zakljucavanje nad /work/x.txt zbog ciklusa C1 -> C2 -> C3 -> C1
+[3] C3 nije dobio zakljucavanje nad /work/x.txt zbog ciklusa C1 -> C2 -> C3 -> C1
+[4] C3 nije dobio zakljucavanje nad /work/x.txt zbog ciklusa C1 -> C2 -> C3 -> C1
+=== Zavrsno stanje VFS-a ===
+/work/x.txt: ""
+/work/y.txt: ""
+/work/z.txt: ""
+=== Statistika ===
+Broj sprijecenih zastoja: 3
+Prosjecno vrijeme cekanja: 0,00
+Prosjecno vrijeme blokiranja: 2,33

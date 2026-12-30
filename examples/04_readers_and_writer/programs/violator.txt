@@ -1,0 +1,5 @@
+OPEN /shared/reference.txt read as r
+READ r
+CLOSE r
+OPEN /shared/reference.txt write as w
+OPEN /shared/nova.txt write as n

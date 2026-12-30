@@ -1,0 +1,4 @@
+OPEN /work/y.txt write as fy
+OPEN /work/z.txt write as fz
+CLOSE fy
+CLOSE fz

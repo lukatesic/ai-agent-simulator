@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "max_running_agents": 4,
+    "operation_duration": 1
+  },
+  "vfs": {
+    "mounts": [
+      { "source": "mount/shared", "target": "/shared", "mode": "ro" },
+      { "source": "mount/work",   "target": "/work",   "mode": "rw" }
+    ]
+  },
+  "agents": [
+    { "name": "CITALAC1",   "arrival": 0, "priority": 1, "program": "programs/reader.txt" },
+    { "name": "CITALAC2",   "arrival": 0, "priority": 2, "program": "programs/reader.txt" },
+    { "name": "PISAC",      "arrival": 0, "priority": 3, "program": "programs/writer.txt" },
+    { "name": "PREKRSILAC", "arrival": 0, "priority": 4, "program": "programs/violator.txt" }
+  ]
+}

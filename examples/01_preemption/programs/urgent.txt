@@ -1,0 +1,3 @@
+OPEN /work/hitno.txt write as h
+WRITE h "hitan zadatak obavljen"
+CLOSE h

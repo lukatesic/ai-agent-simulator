@@ -1,0 +1,13 @@
+# Compiled output
+/out/
+*.class
+
+# Logs and JVM crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
